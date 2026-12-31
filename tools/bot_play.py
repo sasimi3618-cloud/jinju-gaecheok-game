@@ -6,8 +6,13 @@ import sys, os, json, threading, functools
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 
-PREFIX = sys.argv[1] if len(sys.argv) > 1 else "verify_mobile"
-MODE = sys.argv[2] if len(sys.argv) > 2 else "mobile"
+URL_ARG = sys.argv[1] if (len(sys.argv) > 1 and sys.argv[1].startswith("http")) else None
+if URL_ARG:
+    PREFIX = sys.argv[2] if len(sys.argv) > 2 else "verify_bot"
+    MODE = sys.argv[3] if len(sys.argv) > 3 else "mobile"
+else:
+    PREFIX = sys.argv[1] if len(sys.argv) > 1 else "verify_mobile"
+    MODE = sys.argv[2] if len(sys.argv) > 2 else "mobile"
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 BOT_JS = r"""
@@ -28,10 +33,14 @@ BOT_JS = r"""
 """
 
 with sync_playwright() as p:
-    handler = functools.partial(SimpleHTTPRequestHandler, directory=OUT)
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler); port = srv.server_address[1]
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    URL = f"http://127.0.0.1:{port}/"
+    srv = None
+    if URL_ARG:
+        URL = URL_ARG
+    else:
+        handler = functools.partial(SimpleHTTPRequestHandler, directory=OUT)
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), handler); port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        URL = f"http://127.0.0.1:{port}/"
     b = p.chromium.launch(args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
     if MODE == "desktop":
         ctx = b.new_context(viewport={"width": 1280, "height": 720})
@@ -62,4 +71,4 @@ with sync_playwright() as p:
     print(json.dumps({"mode": MODE, "finish_state": res["state"] if res else None, "snapshot": res,
                       "trace_tail": trace[-8:], "errors": errs}, ensure_ascii=False, indent=1))
     b.close()
-    srv.shutdown()
+    if srv: srv.shutdown()
