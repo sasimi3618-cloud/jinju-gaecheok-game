@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Galmuri11';src:url('../assets/fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Galmuri11';src:url('../assets/fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Press Start 2P';src:url('../assets/fonts/PressStart2P-latin.woff2') format('woff2');font-weight:400;font-style:normal}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:#050812}
+#og{position:relative;width:1200px;height:630px;font-family:Galmuri11,sans-serif;overflow:hidden}
+#og .bg{position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;object-position:50% 42%;image-rendering:pixelated}
+#og .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,12,.72) 0%,rgba(3,5,12,.42) 34%,rgba(3,5,12,.10) 58%,rgba(3,5,12,.62) 100%)}
+#og .badge{position:absolute;left:50%;top:28px;transform:translateX(-50%);width:560px;height:148px;border-radius:18px;background:linear-gradient(#fffaf0,#ffeccd);border:2px solid #d9b878;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+#og .badge img{width:452px;height:auto;display:block}
+#og h1{position:absolute;left:0;right:0;top:198px;text-align:center;font-size:62px;font-weight:700;color:#ffd23f;letter-spacing:2px;text-shadow:4px 4px 0 #1c0f00,-2px -2px 0 #1c0f00,2px -2px 0 #1c0f00,-2px 2px 0 #1c0f00,0 6px 0 #1c0f00}
+#og .sub{position:absolute;left:0;right:0;top:288px;text-align:center;font-size:30px;font-weight:700;color:#ffe9a8;text-shadow:2px 2px 0 #0a0d18}
+#og .tag{position:absolute;left:0;right:0;top:336px;text-align:center;font-size:24px;color:#dbe8ff;text-shadow:2px 2px 0 #0a0d18}
+#og .band{position:absolute;left:0;right:0;top:402px;height:96px;background:rgba(3,5,12,.66);border-top:2px solid #2a3f68;border-bottom:2px solid #2a3f68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#og .band .press{font-family:'Press Start 2P',monospace;font-size:22px;color:#fff;text-shadow:2px 2px 0 #000}
+#og .band .tap{font-size:24px;font-weight:700;color:#ffd23f}
+#og .foot{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:22px;color:#cfe2ff;text-shadow:2px 2px 0 #000}
+#og .foot b{color:#ffd23f}
+</style>
+</head>
+<body>
+<div id="og">
+  <img class="bg" src="../assets/img/bg.webp" alt="">
+  <div class="shade"></div>
+  <div class="badge"><img src="../assets/img/logo.png" alt="Rotary 진주개척 로타리클럽"></div>
+  <h1>창립식까지 달려라!</h1>
+  <div class="sub">2027. 1. 15(금) 18:30 · 선학컨벤션</div>
+  <div class="tag">달빛 아래 촉석루·남강을 따라 달려라!</div>
+  <div class="band">
+    <div class="press">PRESS START</div>
+    <div class="tap">진주개척 로타리클럽 창립식 초청 미니게임 · 무료 플레이</div>
+  </div>
+  <div class="foot"><b>18:00 출발 → 18:30 창립식 마감!</b> 쌀가마를 모아 기부하고 늦지 않게 도착하자</div>
+</div>
+</body>
+</html>
